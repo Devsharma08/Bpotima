@@ -1,27 +1,13 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Play } from 'lucide-react';
 import styles from './Hero.module.css';
 
-const consoleLogs = [
-  '> Initializing BPOptima Decision Engine v2.4.1...',
-  '> Loading policy database: 847 active rules',
-  '> Connecting to SAP S/4HANA integration layer',
-  '> Engine ready. Awaiting decision requests.',
-];
-
-const policyChecks = [
-  { icon: '✓', label: 'Procurement Policy v2.1', status: 'success' },
-  { icon: '✓', label: 'Budget authorization: Within limit', status: 'success' },
-  { icon: '✓', label: 'Vendor: GlobalChem — Approved', status: 'success' },
-  { icon: '⚠', label: 'Risk flag: New contract terms', status: 'warning' },
-  { icon: '✓', label: 'Risk override: Auto-approved (68)', status: 'success' },
-];
-
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [animationStep, setAnimationStep] = useState(0); // 0: ingesting, 1: evaluating, 2: decided
 
   useEffect(() => {
     const el = containerRef.current;
@@ -45,6 +31,14 @@ export default function Hero() {
         el.classList.add(styles.revealed);
       }, delay);
     });
+  }, []);
+
+  // Animation cycle loop
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setAnimationStep((s) => (s + 1) % 3);
+    }, 3000);
+    return () => clearInterval(interval);
   }, []);
 
   return (
@@ -92,12 +86,12 @@ export default function Hero() {
             style={{ opacity: 0, transform: 'translateY(20px)', transition: `opacity 600ms var(--ease-out-expo), transform 600ms var(--ease-out-expo)` }}
           >
             <Link href="/demo" className={styles.primaryBtn}>
-              Request a Demo
+              Book Workflow Session
               <ArrowRight size={17} aria-hidden="true" />
             </Link>
             <Link href="#workflow" className={styles.ghostBtn}>
               <Play size={15} fill="currentColor" aria-hidden="true" />
-              See How It Works
+              Watch Decision Flow
             </Link>
           </div>
 
@@ -145,53 +139,94 @@ export default function Hero() {
               {/* Left Panel — Request */}
               <div className={styles.consoleLeft}>
                 <div className={styles.panelHeader}>
-                  <span className={styles.panelLabel}>INCOMING REQUEST</span>
+                  <span className={styles.panelLabel}>INCOMING EVIDENCE</span>
                 </div>
-                <pre className={styles.jsonBlock}>{`{
+                {animationStep === 0 ? (
+                  <div className={styles.evidenceStream}>
+                    <div className={styles.loadingPulse}>Reading unstructured data...</div>
+                    <pre className={styles.streamText}>
+                      {`> Ingesting PDF file...
+> OCR parsing invoice...
+> Table columns matching...`}
+                    </pre>
+                  </div>
+                ) : (
+                  <pre className={styles.jsonBlock}>{`{
   "type": "purchase_order",
   "vendor": "GlobalChem Industries",
   "amount": 847293.00,
   "currency": "USD",
-  "requestor": "Sarah M. / Procurement",
-  "department": "Manufacturing",
-  "priority": "standard",
-  "policy_version": "2.1"
+  "requestor": "Sarah M.",
+  "department": "Manufacturing"
 }`}</pre>
+                )}
               </div>
 
               {/* Right Panel — Decision */}
               <div className={styles.consoleRight}>
                 <div className={styles.panelHeader}>
-                  <span className={styles.panelLabel}>ANALYSIS RESULT</span>
-                  <span className={styles.confidence}>98.3% confidence</span>
+                  <span className={styles.panelLabel}>DECISION WORKFLOW</span>
+                  {animationStep === 2 && (
+                    <span className={styles.confidence}>98.3% confidence</span>
+                  )}
                 </div>
 
                 {/* Policy Checks */}
                 <div className={styles.policyList}>
-                  {policyChecks.map((check, i) => (
-                    <div
-                      key={i}
-                      className={`${styles.policyRow} ${check.status === 'warning' ? styles.policyWarning : styles.policySuccess}`}
-                    >
-                      <span className={styles.policyIcon}>{check.icon}</span>
-                      <span className={styles.policyLabel}>{check.label}</span>
-                    </div>
-                  ))}
+                  {/* Step 1 */}
+                  <div className={`${styles.policyRow} ${
+                    animationStep === 0 ? styles.policyInactive :
+                    animationStep === 1 ? styles.policyProcessing : styles.policySuccess
+                  }`}>
+                    <span className={styles.policyIcon}>
+                      {animationStep === 0 ? '○' : animationStep === 1 ? '●' : '✓'}
+                    </span>
+                    <span className={styles.policyLabel}>Procurement Policy Validation</span>
+                  </div>
+
+                  {/* Step 2 */}
+                  <div className={`${styles.policyRow} ${
+                    animationStep === 0 ? styles.policyInactive :
+                    animationStep === 1 ? styles.policyProcessing : styles.policySuccess
+                  }`}>
+                    <span className={styles.policyIcon}>
+                      {animationStep === 0 ? '○' : animationStep === 1 ? '●' : '✓'}
+                    </span>
+                    <span className={styles.policyLabel}>Budget Authorization Thresholds</span>
+                  </div>
+
+                  {/* Step 3 */}
+                  <div className={`${styles.policyRow} ${
+                    animationStep === 0 ? styles.policyInactive :
+                    animationStep === 1 ? styles.policyInactive : styles.policyWarning
+                  }`}>
+                    <span className={styles.policyIcon}>
+                      {animationStep === 2 ? '⚠' : '○'}
+                    </span>
+                    <span className={styles.policyLabel}>Vendor Risk Assessment Profile</span>
+                  </div>
                 </div>
 
-                {/* Decision */}
+                {/* Decision Badge & Outcome */}
                 <div className={styles.decisionResult}>
-                  <div className={styles.approvedBadge}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                      <path d="M20 6 9 17l-5-5"/>
-                    </svg>
-                    APPROVED
-                  </div>
-                  <div className={styles.decisionMeta}>
-                    <span><span className={styles.monoVal}>98.3%</span> confidence</span>
-                    <span><span className={styles.monoVal}>312ms</span> latency</span>
-                    <span className={styles.auditId}>BP-2024-001847-PROC</span>
-                  </div>
+                  {animationStep === 0 ? (
+                    <div className={styles.badgeInactive}>WAITING</div>
+                  ) : animationStep === 1 ? (
+                    <div className={styles.badgeProcessing}>PROCESSING...</div>
+                  ) : (
+                    <>
+                      <div className={styles.badgeApproved}>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                          <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        APPROVED
+                      </div>
+                      <div className={styles.businessOutcome}>
+                        <div className={styles.outcomeLine}>✓ ERP updated: SAP S/4HANA entry recorded</div>
+                        <div className={styles.outcomeLine}>✓ Audit Sealed: Token BP-2024-PROC</div>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             </div>

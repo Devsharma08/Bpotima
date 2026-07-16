@@ -282,14 +282,37 @@
   border-radius: 10px;
   font: 400 13px var(--font-body);
 }
+.policyInactive {
+  background: transparent;
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+.policyInactive .policyIcon { color: var(--text-muted); }
+
+.policyProcessing {
+  background: var(--accent-primary-muted);
+  border-color: var(--border-accent);
+  color: var(--text-accent);
+}
+.policyProcessing .policyIcon {
+  color: var(--text-accent);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
 .policySuccess {
   background: var(--success-muted);
-  color: var(--text-success);
+  border-color: rgba(0, 194, 111, 0.15);
+  color: var(--text-secondary);
 }
+.policySuccess .policyIcon { color: var(--text-success); }
+
 .policyWarning {
   background: var(--warning-muted);
-  color: var(--text-warning);
+  border-color: rgba(245, 185, 66, 0.15);
+  color: var(--text-secondary);
 }
+.policyWarning .policyIcon { color: var(--text-warning); }
+
 .policyIcon { font-size: 13px; }
 .policyLabel { font-size: 13px; }
 
@@ -300,35 +323,63 @@
   flex-direction: column;
   gap: 14px;
 }
-.approvedBadge {
+.badgeInactive {
+  padding: 8px 16px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  font: 700 13px var(--font-display);
+  color: var(--text-muted);
+  width: fit-content;
+}
+.badgeProcessing {
+  padding: 8px 16px;
+  background: var(--accent-primary-muted);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-sm);
+  font: 700 13px var(--font-display);
+  color: var(--text-accent);
+  width: fit-content;
+}
+.badgeApproved {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 24px;
+  padding: 10px 20px;
   background: var(--success-muted);
-  border: 1px solid rgba(0,194,111,0.30);
-  border-radius: var(--radius-md);
-  font: 700 22px var(--font-display);
+  border: 1px solid rgba(0, 194, 111, 0.2);
+  border-radius: var(--radius-sm);
+  font: 700 14px var(--font-display);
   color: var(--text-success);
-  letter-spacing: 0.02em;
   width: fit-content;
-  animation: scale-in 400ms var(--ease-out-expo) 0.5s both;
 }
-.decisionMeta {
+
+.evidenceStream {
   display: flex;
-  gap: 20px;
-  font: 400 13px var(--font-body);
-  color: var(--text-muted);
-  align-items: center;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 12px;
 }
-.monoVal {
-  font: 600 14px var(--font-mono);
-  color: var(--text-primary);
+.loadingPulse {
+  font: 500 13px var(--font-body);
+  color: var(--text-accent);
 }
-.auditId {
-  font: 400 11px var(--font-mono);
+.streamText {
+  font: 400 12px var(--font-mono);
   color: var(--text-muted);
+  line-height: 1.6;
+  white-space: pre;
+}
+
+.businessOutcome {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+}
+.outcomeLine {
+  font: 400 12px var(--font-mono);
+  color: var(--text-secondary);
 }
 
 /* Revealed state */

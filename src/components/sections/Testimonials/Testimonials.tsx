@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useState } from 'react';
 import styles from './Testimonials.module.css';
 
 const testimonials = [
@@ -10,7 +10,6 @@ const testimonials = [
     name: 'Sarah Chen',
     title: 'VP of Procurement',
     company: 'Fortune 100 Manufacturer',
-    size: 'featured',
   },
   {
     quote:
@@ -18,7 +17,6 @@ const testimonials = [
     name: 'Marcus Liu',
     title: 'Head of Risk',
     company: 'Global Financial Institution',
-    size: 'standard',
   },
   {
     quote:
@@ -26,44 +24,23 @@ const testimonials = [
     name: 'Priya Sharma',
     title: 'Chief Operating Officer',
     company: 'Regional Health System',
-    size: 'standard',
   },
 ];
 
-const stats = [
-  { value: '11 days', arrow: '4 hours', label: 'Procurement cycle time' },
-  { value: '3 days', arrow: '4 minutes', label: 'Healthcare prior auth' },
-  { value: '94%', label: 'Customer retention rate' },
-];
-
 export default function Testimonials() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const current = testimonials[activeIndex];
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const cards = section.querySelectorAll('[data-t-card]');
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const target = entry.target as HTMLElement;
-            target.classList.add(styles.visible);
-            setTimeout(() => {
-              target.style.transitionDelay = '';
-            }, 600);
-            obs.unobserve(target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    cards.forEach((c) => obs.observe(c));
-    return () => obs.disconnect();
-  }, []);
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
+  };
 
   return (
-    <section className={styles.section} ref={sectionRef} aria-labelledby="test-heading">
+    <section className={styles.section} aria-labelledby="test-heading">
       <div className={styles.container}>
         <div className={styles.header}>
           <div className={styles.eyebrow}>Customer Stories</div>
@@ -72,49 +49,34 @@ export default function Testimonials() {
           </h2>
         </div>
 
-        {/* Stats row */}
-        <div className={styles.statsRow}>
-          {stats.map((s, i) => (
-            <div key={i} className={styles.statItem}>
-              <div className={styles.statValues}>
-                {s.arrow ? (
-                  <>
-                    <span className={styles.statBefore}>{s.value}</span>
-                    <span className={styles.statArrow}>→</span>
-                    <span className={styles.statAfter}>{s.arrow}</span>
-                  </>
-                ) : (
-                  <span className={styles.statAfter}>{s.value}</span>
-                )}
+        {/* Single Testimonial Viewer */}
+        <div className={styles.viewerWrapper}>
+          <blockquote className={styles.card}>
+            <div className={styles.quoteIcon} aria-hidden="true">&ldquo;</div>
+            <p className={styles.quote}>{current.quote}</p>
+            <footer className={styles.attribution}>
+              <div className={styles.avatar} aria-hidden="true">
+                {current.name.split(' ').map((n) => n[0]).join('')}
               </div>
-              <span className={styles.statLabel}>{s.label}</span>
-            </div>
-          ))}
-        </div>
+              <div className={styles.person}>
+                <cite className={styles.name}>{current.name}</cite>
+                <span className={styles.role}>{current.title}, {current.company}</span>
+              </div>
+            </footer>
+          </blockquote>
 
-        {/* Testimonial Cards */}
-        <div className={styles.grid}>
-          {testimonials.map((t, i) => (
-            <blockquote
-              key={t.name}
-              className={`${styles.card} ${t.size === 'featured' ? styles.cardFeatured : ''}`}
-              data-t-card
-              style={{ transitionDelay: `${i * 100}ms` }}
-            >
-              <div className={styles.accentBar} aria-hidden="true" />
-              <div className={styles.quoteIcon} aria-hidden="true">&ldquo;</div>
-              <p className={styles.quote}>{t.quote}</p>
-              <footer className={styles.attribution}>
-                <div className={styles.avatar} aria-hidden="true">
-                  {t.name.split(' ').map(n => n[0]).join('')}
-                </div>
-                <div className={styles.person}>
-                  <cite className={styles.name}>{t.name}</cite>
-                  <span className={styles.role}>{t.title}, {t.company}</span>
-                </div>
-              </footer>
-            </blockquote>
-          ))}
+          {/* Manual Navigation */}
+          <div className={styles.navControls}>
+            <button onClick={handlePrev} className={styles.navBtn} aria-label="Previous testimonial">
+              ←
+            </button>
+            <span className={styles.counterLabel}>
+              {activeIndex + 1} / {testimonials.length}
+            </span>
+            <button onClick={handleNext} className={styles.navBtn} aria-label="Next testimonial">
+              →
+            </button>
+          </div>
         </div>
       </div>
     </section>

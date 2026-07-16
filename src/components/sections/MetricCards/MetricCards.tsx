@@ -66,26 +66,23 @@ function MetricCard({ value, prefix = '', suffix = '', decimals = 0, label, tren
 
 const metrics: MetricCardProps[] = [
   {
-    value: 450,
-    suffix: 'M+',
-    label: 'Decisions Processed',
-    description: 'Automated decisions across procurement, compliance, and finance globally.',
-    trend: { direction: 'up', value: '32% YoY' },
-  },
-  {
-    value: 98.7,
+    value: 99,
     suffix: '%',
-    decimals: 1,
-    label: 'AI Accuracy Rate',
-    description: 'Decision precision validated against human expert review across all verticals.',
-    trend: { direction: 'up', value: '2.1% MoM' },
+    label: 'Decision Accuracy',
+    description: 'Validated against human reviews.',
   },
   {
     value: 450,
     prefix: '<',
     suffix: 'ms',
-    label: 'Average Latency (P99)',
-    description: 'End-to-end decision time from request submission to audit-logged outcome.',
+    label: 'Latency (P99)',
+    description: 'Guaranteed end-to-end speed.',
+  },
+  {
+    value: 100,
+    suffix: '%',
+    label: 'Auditable',
+    description: 'Tamper-proof cryptographic log.',
   },
 ];
 

@@ -3,7 +3,7 @@
 > **Version:** 1.0
 > **Project:** BPOptima Enterprise Website
 > **Design Direction:** Stripe × Apple × Palantir × Vercel
-> **Framework:** React + Vite + TailwindCSS + Framer Motion
+> **Framework:** Next.js 16 (App Router) + TypeScript + Vanilla CSS Modules + Framer Motion & GSAP
 
 ---
 
@@ -192,7 +192,7 @@ Why should I care?
 
 ↓
 
-Problem Statement
+Problem Statement (Editorial)
 
 ↓
 
@@ -228,7 +228,7 @@ Metrics
 
 ↓
 
-Testimonials
+Testimonials (Single Viewer)
 
 ↓
 
@@ -236,15 +236,7 @@ Enterprise Guarantees
 
 ↓
 
-Architecture
-
-↓
-
-Industries
-
-↓
-
-Book Demo
+CTA (Book Workflow Session)
 
 ---
 
@@ -262,47 +254,18 @@ The user should understand:
 
 Layout:
 
-Left Side
+Left Side (Text & CTAs)
 
-- Headline
-- Description
-- Primary CTA
-- Secondary CTA
-- Key Metrics
+- Eyebrow label: "Enterprise AI Decision Platform"
+- Sora display headline (stacked dynamic layout)
+- Mechanism description subheadline
+- Primary CTA: "Book Workflow Session"
+- Secondary CTA: "Watch Decision Flow"
+- Key metrics / social proof: ★★★★★ Trusted by 127 enterprise teams
 
-Right Side
+Right Side (Interactive Mockup UI)
 
-- Live SVG Workflow Animation
-
-The hero animation should show:
-
-Messy Enterprise Data
-
-↓
-
-Understanding
-
-↓
-
-Policy Engine
-
-↓
-
-Decision
-
-↓
-
-Audit
-
-↓
-
-Structured Output
-
-Loop every 8 seconds.
-
-No decorative particles.
-
-No meaningless AI graphics.
+- **BPOptima Decision Console Mockup**: Dynamic 3-stage loop cycling every 9 seconds through *Ingestion* (unstructured text loader), *Evaluation* (PO JSON parsing, active policy checklist validation), and *Verdict* (Approved badge, verified policy checks, and outcomes: S/4HANA entry created and audit token sealed).
 
 ---
 
@@ -322,13 +285,7 @@ Technical Users
 
 Watch Decision Flow
 
-Avoid generic labels like
-
-"Learn More"
-
-or
-
-"Watch Demo"
+Avoid generic, unstructured labels like "Learn More" or "Watch Demo".
 
 ---
 
@@ -340,11 +297,11 @@ Major Motion Sections
 
 ★★★★★
 
-Hero
+Hero (Dynamic Console Simulator)
 
-Workflow
+Workflow (Sticky Step Highlights)
 
-Product Showcase
+Product Showcase (Interactive Dashboard)
 
 Medium Motion
 
@@ -360,11 +317,11 @@ Minimal Motion
 
 ★
 
-Cards
+Cards (Glow hover)
 
 Hover
 
-Buttons
+Buttons (Scale 1.02)
 
 Section Reveal
 
@@ -418,11 +375,11 @@ Use a 12-column grid.
 
 Maximum Width
 
-1440px
+1440px (var(--container-wide))
 
 Content Width
 
-1320px
+1320px (var(--container-width))
 
 Section Padding
 
@@ -480,7 +437,7 @@ Danger
 
 Headings
 
-General Sans
+Sora
 
 Body
 
@@ -490,19 +447,19 @@ Machine Data
 
 JetBrains Mono
 
-Hero
+Hero Heading
 
-72px
+56px (Desktop)
 
-Section
+Section Heading
 
-52px
+40px / 52px
 
-Body
+Body Text
 
-18px
+16px / 18px
 
-Caption
+Caption Text
 
 14px
 
@@ -510,37 +467,31 @@ Caption
 
 # Component Library
 
-The website should be built from reusable components.
+The website is built from reusable components.
+
+Navbar
 
 Hero
 
-SectionHeader
+LogoBar
 
-HeroCanvas
+Problem
 
-BentoGrid
+Workflow
 
-CapabilityCard
+Capabilities
 
-MetricCard
+ProductConsole
 
-WorkflowAnimation
+MetricCards
 
-DecisionConsole
+Testimonials
 
-ArchitectureViewer
-
-IndustryTabs
-
-TestimonialCard
-
-SecurityBadge
-
-CTASection
+CTA
 
 Footer
 
-Each component must follow the same design language.
+Each component follows the same design language.
 
 ---
 
@@ -548,87 +499,33 @@ Each component must follow the same design language.
 
 Cards should never feel repetitive.
 
-Instead of six identical cards,
-
-create varying sizes.
-
-Example
-
-Large
-
-Medium
-
-Small
-
-Tall
-
-Wide
-
-Mixed composition.
-
-Inspired by Stripe.
+Capabilities Bento Grid uses an asymmetrical composition:
+- **Hero Card**: Spans `8` columns and `2` rows. Contains progressive fill animations.
+- **Side Cards & Standard Cards**: Span `4` columns each.
+Mixed composition inspired by Stripe layout systems.
 
 ---
 
 # Product Showcase
 
-The product showcase is the centerpiece.
+The product showcase is the centerpiece. It looks like actual interface software.
 
-It should look like real software.
-
-Panels
-
-Evidence Queue
-
-↓
-
-Policy Engine
-
-↓
-
-Decision
-
-↓
-
-Audit Timeline
-
-↓
-
-Structured Output
-
-Use subtle updates.
-
-Not flashy animations.
+Tabs:
+1. **Decision Log**: List of mock decisions (status badges, titles, execution counters).
+2. **Policy Engine**: Versioned corporate compliance rules.
+3. **Audit Trail**: Cryptographic timestamped monitor events.
+4. **Integrations**: Connected SAP, Salesforce, and Microsoft connectors.
 
 ---
 
 # Workflow
 
-This is the signature animation.
-
-Evidence
-
-↓
-
-Understand
-
-↓
-
-Decide
-
-↓
-
-Route
-
-↓
-
-Audit
-
-↓
-
-Business Outcome
-
-The animation should explain the platform without requiring text.
+This is the signature animation. It maps:
+1. **Data Ingestion**: Raw JSON parsing.
+2. **Policy Matching**: Rules evaluations checklist.
+3. **Risk Assessment**: Score meters.
+4. **AI Decision**: Output approved badges and confidence indicators.
+5. **Audit & Route**: Webhook destination pipelines.
 
 ---
 
@@ -672,15 +569,13 @@ Example
 
 Decision Accuracy
 
-<100ms
+<450ms
 
-Latency
+Latency (P99)
 
 100%
 
 Auditable
-
-Nothing more.
 
 ---
 
@@ -688,7 +583,7 @@ Nothing more.
 
 Show one testimonial at a time.
 
-Manual navigation.
+Manual navigation (Previous / Next arrows).
 
 No autoplay.
 
@@ -728,19 +623,16 @@ Healthcare
 
 Finance
 
-Insurance
+Manufacturing
 
-Government
+Retail
 
-Changing tabs updates
-
-Workflow
-
-Metrics
-
-Evidence
-
-Use Cases
+Changing tabs updates:
+- Verticals headlines
+- Challenge statements
+- Solution specs
+- Outcome bullet lists
+- Compliance parameters
 
 ---
 
@@ -750,17 +642,15 @@ Minimal.
 
 Badge based.
 
-Runs Inside Your VPC
+SOC 2 Type II
 
-Zero Data Leakage
+ISO 27001
 
-HIPAA
+HIPAA Compliant
 
-SOC
+FedRAMP Ready
 
-EU AI Act
-
-BSP
+GDPR Compliant
 
 Avoid long paragraphs.
 
@@ -796,11 +686,11 @@ Content
 
 Cards
 
-TranslateY(-4px)
+TranslateY(-4px) (`-6px` for bento hero)
 
-Border Brightens
+Border Accent color change (`var(--border-accent)`)
 
-Soft Shadow
+Subtle blue outline glow (`0 0 0 1px rgba(77, 141, 255, 0.12)`)
 
 Buttons
 
@@ -834,7 +724,7 @@ Rainbow Gradients
 
 Instead use
 
-Real Product
+Real Product Mockups
 
 Flow Diagrams
 
