@@ -1,0 +1,45 @@
+.logoBar {
+  background: var(--bg-primary);
+  padding: 48px 0 64px;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--margin);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+.label {
+  font: 400 14px var(--font-body);
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+.logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  flex-wrap: wrap;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out-expo);
+}
+.logos.visible { opacity: 1; }
+.logoItem {
+  height: 26px;
+  opacity: 0.4;
+  color: var(--text-primary);
+  transition: opacity 250ms var(--ease-out-quart);
+  cursor: default;
+  display: flex;
+  align-items: center;
+}
+.logoItem svg { height: 26px; width: auto; }
+.logoItem:hover { opacity: 0.75; }
+
+@media (max-width: 1023px) { .inner { padding: 0 48px; } .logos { gap: 36px; } }
+@media (max-width: 767px) { .inner { padding: 0 24px; } .logos { gap: 28px; } }

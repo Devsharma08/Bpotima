@@ -1,0 +1,144 @@
+.section {
+  position: relative;
+  background: var(--bg-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 120px 0 80px;
+}
+.bgGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+}
+.bgGlow {
+  position: absolute;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px; height: 500px;
+  background: radial-gradient(ellipse at center, rgba(77,141,255,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+.container {
+  position: relative;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--margin);
+  width: 100%;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.left { display: flex; flex-direction: column; gap: 24px; }
+.title {
+  font: 700 56px var(--font-display);
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.titleAccent {
+  background: linear-gradient(135deg, #4D8DFF 0%, #7EB3FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.sub {
+  font: 400 18px var(--font-body);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.infoBlock { display: flex; flex-direction: column; gap: 4px; }
+.infoBlock strong { font: 600 14px var(--font-body); color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.04em; }
+.infoBlock p { font: 400 15px var(--font-mono); color: var(--text-secondary); }
+
+/* Form Card */
+.right { display: flex; justify-content: flex-end; }
+.formCard {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  padding: 40px;
+  box-shadow: var(--shadow-lg);
+}
+.form { display: flex; flex-direction: column; gap: 20px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font: 600 13px var(--font-body); color: var(--text-secondary); }
+.field input, .field textarea {
+  background: var(--bg-input);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--text-primary);
+  font: 400 15px var(--font-body);
+  transition: all var(--duration-button) var(--ease-out-quart);
+}
+.field input:focus, .field textarea:focus {
+  border-color: var(--border-focus);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(77,141,255,0.12);
+}
+.submitBtn {
+  margin-top: 10px;
+  padding: 14px;
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-button);
+  font: 600 16px var(--font-body);
+  cursor: pointer;
+  transition: all var(--duration-button) var(--ease-out-quart);
+  box-shadow: 0 4px 16px rgba(77,141,255,0.25);
+}
+.submitBtn:hover {
+  background: var(--accent-primary-hover);
+  transform: scale(1.01);
+  box-shadow: 0 8px 24px rgba(77,141,255,0.35);
+}
+
+.success {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+}
+.successIcon {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--success-muted);
+  color: var(--text-success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 24px var(--font-body);
+}
+.success h3 { font: 700 20px var(--font-display); color: var(--text-primary); }
+.success p { font: 400 14px var(--font-body); color: var(--text-secondary); }
+
+@media (max-width: 1279px) {
+  .container { padding: 0 48px; }
+  .title { font-size: 44px; }
+  .layout { gap: 40px; }
+}
+@media (max-width: 1023px) {
+  .layout { grid-template-columns: 1fr; gap: 48px; }
+  .right { justify-content: center; }
+}
+@media (max-width: 767px) {
+  .container { padding: 0 24px; }
+  .section { padding: 80px 0; }
+  .title { font-size: 34px; }
+  .formCard { padding: 24px; }
+}

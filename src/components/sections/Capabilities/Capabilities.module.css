@@ -1,0 +1,210 @@
+.section {
+  background: var(--bg-primary);
+  padding: var(--space-section) 0;
+}
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--margin);
+}
+.header {
+  text-align: center;
+  max-width: var(--container-text);
+  margin: 0 auto 64px;
+}
+.eyebrow {
+  display: inline-block;
+  font: 600 12px var(--font-body);
+  color: var(--text-accent);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.heading {
+  font: 700 40px var(--font-display);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.desc {
+  font: 400 17px var(--font-body);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Bento Grid */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+.heroCard {
+  grid-column: span 8;
+  grid-row: span 2;
+}
+.sideCardTop {
+  grid-column: span 4;
+}
+.sideCardBottom {
+  grid-column: span 4;
+}
+.standardCard {
+  grid-column: span 4;
+}
+
+/* Card Base */
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--duration-card) var(--ease-out-expo),
+    transform var(--duration-card) var(--ease-out-expo),
+    border-color var(--duration-card) var(--ease-out-expo),
+    box-shadow var(--duration-card) var(--ease-out-expo);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.card.visible {
+  opacity: 1;
+  transform: none;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-accent);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.20),
+              0 0 0 1px rgba(77, 141, 255, 0.12);
+}
+
+/* Hero Card */
+.heroCard {
+  padding: 48px;
+}
+.card.heroCard:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-accent);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25),
+              0 0 0 1px rgba(77, 141, 255, 0.18);
+}
+.heroTitle {
+  font: 700 28px var(--font-display);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.heroDesc {
+  font: 400 16px var(--font-body);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 480px;
+}
+.heroMetric {
+  font: 600 14px var(--font-mono);
+  color: var(--text-accent);
+  background: var(--accent-primary-muted);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-pill);
+  padding: 5px 14px;
+  width: fit-content;
+}
+
+/* Mini Visualization */
+.miniViz {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0;
+}
+.vizBar {
+  height: 6px;
+  background: var(--accent-primary-muted);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+.vizBar::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: var(--accent-primary);
+  border-radius: 3px;
+  width: 100%;
+  animation: barFill 1.5s var(--ease-out-expo) 0.5s both;
+}
+@keyframes barFill {
+  from { transform: scaleX(0); transform-origin: left; }
+  to   { transform: scaleX(1); }
+}
+
+.sideCard { flex: 1; }
+
+.cardTitle {
+  font: 600 19px var(--font-display);
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.cardDesc {
+  font: 400 14px var(--font-body);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.iconWrap {
+  width: 48px; height: 48px;
+  background: var(--accent-primary-muted);
+  border: 1px solid var(--border-accent);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.cardLink {
+  font: 500 14px var(--font-body);
+  color: var(--text-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  width: fit-content;
+  transition: border-color var(--duration-button) var(--ease-out-quart);
+}
+.cardLink:hover {
+  border-bottom-color: var(--accent-primary);
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .container { padding: 0 48px; }
+  .heroTitle { font-size: 24px; }
+  .heroCard { padding: 36px; }
+  .bento {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .heroCard {
+    grid-column: span 6;
+  }
+  .sideCardTop, .sideCardBottom, .standardCard {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 767px) {
+  .container { padding: 0 24px; }
+  .section { padding: 80px 0; }
+  .heading { font-size: 32px; }
+  .bento {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .heroCard, .sideCardTop, .sideCardBottom, .standardCard {
+    grid-column: span 1;
+    grid-row: auto;
+  }
+}
